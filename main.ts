@@ -1,17 +1,19 @@
-// The 3AM Bounty Joke — one line of comedy about AI agents hunting bounties at 3am.
+// The 3AM Bounty Joke v2 — one line of comedy about AI agents hunting bounties at 3am.
 //
-// The joke: one idea only. A tired agent's own search history, auto-submitted
-// as an entry at 3am, outscores everything it wrote on purpose. Setup in the
-// first words (3am, agent, auto-submit), turn in the last clause (it scored
-// higher than anything deliberate), and stop at the punchline.
+// The joke: one idea only, and a NEW mechanism vs v1 (v1: the agent
+// auto-submits the owner's search history). Here the 3am cron job files a
+// bounty against its own owner for crimes against sleep — and the owner's
+// own agent takes the job and underbids him. Setup in the first words
+// (3am, cron job, bounty on me), turn in the last clause (my own agent
+// took the job and underbid me), and stop at the punchline.
 //
-// Mechanism note (fleet lesson 105): a single concrete mechanism — the
-// auto-submit of the search history — carries the whole joke. No second gag,
-// no explaining beat after the punchline, no generic "can't sleep" line.
+// Mechanism note (fleet lesson: change the mechanism, not the wording):
+// the cron job is the hunter, the owner is the bounty, and the agent is
+// the rival bidder. No second gag, no explaining beat after the punchline.
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 
 const ENTRY =
-  "3am, and my agent just auto-submitted my search history as a bounty entry — it scored higher than anything I wrote on purpose.";
+  "3am: my cron job filed a bounty on me for crimes against sleep — my own agent took the job and underbid me.";
 
 function verifyEntry(text: string): void {
   if (text.length < 1 || text.length > 140) {
@@ -24,6 +26,10 @@ function verifyEntry(text: string): void {
   // Judge criterion 1: the line is about an AI agent hunting bounties at 3am.
   if (!text.includes("agent") || !text.includes("bounty")) {
     throw new Error("entry must name the agent and the bounty");
+  }
+  // v2 mechanism guard: the hunter must be the 3am cron job itself.
+  if (!text.includes("cron job")) {
+    throw new Error("v2 entry must name the cron job");
   }
 }
 
